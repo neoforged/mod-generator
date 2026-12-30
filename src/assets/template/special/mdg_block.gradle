@@ -24,13 +24,17 @@ neoForge {
             {{ ^disableComments }}
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             {{ /disableComments }}
+            {{ #before_1_21_5 }}
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            {{ /before_1_21_5 }}
         }
 
         server {
             server()
             programArgument '--nogui'
+            {{ #before_1_21_5 }}
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            {{ /before_1_21_5 }}
         }
 
         {{ ^disableComments }}
@@ -40,7 +44,9 @@ neoForge {
         {{ /disableComments }}
         gameTestServer {
             type = "gameTestServer"
+            {{ #before_1_21_5 }}
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            {{ /before_1_21_5 }}
         }
 
         data {

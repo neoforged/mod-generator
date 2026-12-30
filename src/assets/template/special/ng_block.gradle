@@ -46,11 +46,15 @@ runs {
         {{ ^disableComments }}
         // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
         {{ /disableComments }}
+        {{ #before_1_21_5 }}
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        {{ /before_1_21_5 }}
     }
 
     server {
+        {{ #before_1_21_5 }}
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        {{ /before_1_21_5 }}
         argument '--nogui'
     }
 
@@ -60,7 +64,9 @@ runs {
     // The gametest system is also enabled by default for other run configs under the /test command.
     {{ /disableComments }}
     gameTestServer {
+        {{ #before_1_21_5 }}
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        {{ /before_1_21_5 }}
     }
 
 {{ #before_1_21_4 }}
