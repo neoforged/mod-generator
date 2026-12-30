@@ -89,7 +89,11 @@ async function downloadGeneratedTemplate() {
 async function downloadZip(template: GeneratedTemplate) {
   const zip = new JSZip();
   for (let [k, v] of Object.entries(template)) {
-    zip.file(k, v);
+    if (v === null) {
+      zip.folder(k);
+    } else {
+      zip.file(k, v);
+    }
   }
   await zip.generateAsync({type: "blob"}).then((blob) => {
     saveAs(

@@ -110,13 +110,18 @@ const emit = defineEmits<{
 const treeItems = computed(() => {
   if (!props.template) return []
   const rootFolder = new Folder('', '')
-  Object.keys(props.template).forEach(name => {
+  Object.entries(props.template).forEach(([name, content]) => {
     const splitName = name.split('/')
     let folder = rootFolder
     for (let i = 0; i < splitName.length - 1; i++) {
       folder = folder.getChildFolder(splitName[i])
     }
-    folder.addFile(splitName[splitName.length - 1])
+    const leaf = splitName[splitName.length - 1]
+    if (content === null) {
+      folder.getChildFolder(leaf)
+    } else {
+      folder.addFile(leaf)
+    }
   })
   rootFolder.sort()
   return rootFolder.children
@@ -141,13 +146,19 @@ const updateActiveFile = (activeFiles: unknown) => {
     return
   }
 
+  const content = props.template?.[activeFile]
+  if (!content) {
+    codeDisplayState.value = undefined
+    return
+  }
+
   const name = lastElement(activeFile.split('/'))
   const extension = lastElement(name.split('.'))
   if (isTextFile(extension)) {
     codeDisplayState.value = {
       name,
       extension,
-      content: new TextDecoder('utf-8').decode(props.template!![activeFile])
+      content: new TextDecoder('utf-8').decode(content)
     }
   } else {
     codeDisplayState.value = undefined

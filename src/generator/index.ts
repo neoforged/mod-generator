@@ -16,9 +16,9 @@ export interface Settings {
 }
 
 /**
- * Maps a template file name to its contents.
+ * Maps a template path to its file contents, or null for an empty directory.
  */
-export type GeneratedTemplate = Record<string, Uint8Array>;
+export type GeneratedTemplate = Record<string, Uint8Array | null>;
 
 export interface TemplateInputs {
   raw: Record<string, Uint8Array>;
@@ -168,6 +168,7 @@ function generateInterpolated(
     ret[`src/main/resources/${settings.modId}.mixins.json`] = encodeUtf8(
       interpolateTemplate(mixins_json, view),
     );
+    ret[`${javaFolder}/mixin`] = null;
   }
 
   return ret;

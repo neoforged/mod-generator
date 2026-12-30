@@ -81,11 +81,17 @@ program
 
     fs.rmSync(outputFolder, { recursive: true, force: true });
     fs.mkdirSync(outputFolder, { recursive: true });
+    let fileCount = 0;
     for (const [itemPath, itemContent] of Object.entries(result)) {
       const p = path.join(outputFolder, itemPath);
-      fs.mkdirSync(path.dirname(p), { recursive: true });
-      fs.writeFileSync(p, itemContent);
+      if (itemContent === null) {
+        fs.mkdirSync(p, { recursive: true });
+      } else {
+        fs.mkdirSync(path.dirname(p), { recursive: true });
+        fs.writeFileSync(p, itemContent);
+        fileCount++;
+      }
     }
-    console.log("Wrote %d files", Object.keys(result).length);
+    console.log("Wrote %d files", fileCount);
   })
   .parse();
